@@ -16,7 +16,11 @@ import type {
 import { buildStreamUrl, subscribeToSession } from "../subscribeToSession";
 
 export type ChatTransport = {
-	[Procedure in keyof ChatRouterInputs & keyof ChatRouterOutputs]: (
+	// History synchronization is a host maintenance operation, outside the UI transport.
+	[Procedure in Exclude<
+		keyof ChatRouterInputs & keyof ChatRouterOutputs,
+		"syncHistory"
+	>]: (
 		input: ChatRouterInputs[Procedure],
 	) => Promise<ChatRouterOutputs[Procedure]>;
 };

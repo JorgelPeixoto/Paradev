@@ -20,7 +20,7 @@ const asar = require(
 		"node_modules/.bun/@electron+asar@3.4.1/node_modules/@electron/asar",
 	),
 );
-const version = "2.0.11-peixoto.12";
+const version = "2.0.11-peixoto.13";
 const commit = execFileSync("git", ["rev-parse", "HEAD"], {
 	cwd: root,
 	encoding: "utf8",
@@ -37,7 +37,7 @@ const build = JSON.parse(
 );
 if (build.commit !== commit || build.version !== version)
 	throw new Error("Build metadata does not match this source revision.");
-const original = "/Applications/Superset.app";
+const original = "/Applications/Peixoto IA.app";
 const installedPlist = "/Applications/Peixoto IA.app/Contents/Info.plist";
 if (existsSync(installedPlist)) {
 	const installed = execFileSync(
@@ -46,7 +46,7 @@ if (existsSync(installedPlist)) {
 		{ encoding: "utf8" },
 	).trim();
 	const revision = Number(installed.match(/-peixoto\.(\d+)$/)?.[1] ?? 0);
-	if (revision > 12)
+	if (revision > 13)
 		throw new Error(
 			`Installed release ${installed} is newer; build from the current branch.`,
 		);
@@ -64,7 +64,7 @@ rmSync(resolve(extracted, "dist"), { recursive: true, force: true });
 cpSync(dist, resolve(extracted, "dist"), { recursive: true });
 const pkg = resolve(extracted, "package.json");
 const metadata = JSON.parse(readFileSync(pkg, "utf8"));
-metadata.version = "2.0.11-peixoto.12";
+metadata.version = "2.0.11-peixoto.13";
 writeFileSync(pkg, JSON.stringify(metadata, null, 2));
 const mark = resolve(root, "apps/desktop/src/renderer/assets/peixoto-mark.png");
 for (const name of ["icon.png", "icon-dev.png", "icon-canary.png"])
@@ -100,6 +100,11 @@ cpSync(
 	resolve(application, "Contents/Resources/peixoto-tools"),
 	{ recursive: true },
 );
+cpSync(
+	resolve(root, "scripts/conversation-sync"),
+	resolve(application, "Contents/Resources/conversation-sync"),
+	{ recursive: true, filter: (path) => !path.includes("__pycache__") },
+);
 const archive = resolve(application, "Contents/Resources/app.asar");
 await asar.createPackageWithOptions(extracted, archive, {
 	unpackDir: "node_modules",
@@ -114,9 +119,9 @@ const edit = (command) =>
 edit("Set :CFBundleDisplayName Peixoto IA");
 edit("Set :CFBundleIconFile peixoto.icns");
 edit("Set :CFBundleIdentifier com.peixoto.paradev.personal");
-edit("Set :CFBundleShortVersionString 2.0.11-peixoto.12");
+edit("Set :CFBundleShortVersionString 2.0.11-peixoto.13");
 edit(`Set :ElectronAsarIntegrity:Resources/app.asar:hash ${hash}`);
-edit("Add :LSEnvironment:DISABLE_UPDATE_CHECK string 1");
+edit("Set :LSEnvironment:DISABLE_UPDATE_CHECK 1");
 const resources = resolve(application, "Contents/Resources");
 for (const name of readdirSync(resources).filter((name) =>
 	name.endsWith(".lproj"),
