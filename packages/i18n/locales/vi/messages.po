@@ -399,10 +399,10 @@ msgstr "{0, plural, one {Đang theo dõi # trang để nhận bình luận} othe
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · ước tính theo giá API từ log phiên cục bộ"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · đã dùng {1}"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · còn lại {1}"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "Tự động hóa tác vụ"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Tự động thiết lập workspace cho {projectName}"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "Chuyển tự động thất bại. Hãy chọn tài khoản thủ công để tiếp tục."
 
 msgid "Automation"
 msgstr "Tự động hóa"
@@ -13106,6 +13109,9 @@ msgstr "Không có bình luận review nào đang mở."
 msgid "No organization selected"
 msgstr "Chưa chọn tổ chức nào"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "Không có tài khoản khác còn hạn mức. Kết nối tài khoản khác hoặc chờ đặt lại."
+
 msgid "No other chats here"
 msgstr "Không có cuộc trò chuyện nào khác ở đây"
 
@@ -19573,6 +19579,9 @@ msgstr "Chuyển tài khoản"
 msgid "Switch agents. Keep your workflow"
 msgstr "Đổi agent. Giữ nguyên quy trình"
 
+msgid "Switch automatically at the usage limit"
+msgstr "Tự động chuyển khi đạt giới hạn sử dụng"
+
 msgid "Switch host"
 msgstr "Đổi host"
 
@@ -19673,6 +19682,9 @@ msgstr "Chuyển workspace"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "Chuyển sang {nextPlanName} vào {0}."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "Đang chuyển tài khoản và tiếp tục tác vụ này…"
 
 msgid "Symbol, light"
 msgstr "Biểu tượng, sáng"

@@ -399,10 +399,10 @@ msgstr "{0, plural, one {Yorumlar için # sayfa izleniyor} other {Yorumlar için
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · yerel oturum günlüklerinden API tarifesi tahmini"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · {1} kullanıldı"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · {1} kaldı"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "Görevleri otomatikleştirin"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "{projectName} için çalışma alanı kurulumunu otomatikleştirin"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "Otomatik geçiş başarısız oldu. Devam etmek için elle bir hesap seçin."
 
 msgid "Automation"
 msgstr "Otomasyon"
@@ -13106,6 +13109,9 @@ msgstr "Açık inceleme yorumu yok."
 msgid "No organization selected"
 msgstr "Kuruluş seçilmedi"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "Kullanılabilir kotası olan başka hesap yok. Başka bir hesap bağlayın veya sıfırlanmayı bekleyin."
+
 msgid "No other chats here"
 msgstr "Burada başka sohbet yok"
 
@@ -19573,6 +19579,9 @@ msgstr "Hesap değiştir"
 msgid "Switch agents. Keep your workflow"
 msgstr "Ajan değiştirin. İş akışınızı koruyun"
 
+msgid "Switch automatically at the usage limit"
+msgstr "Kullanım sınırına ulaşınca otomatik geçiş yap"
+
 msgid "Switch host"
 msgstr "Host değiştir"
 
@@ -19673,6 +19682,9 @@ msgstr "Çalışma alanı değiştir"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "{0} tarihinde {nextPlanName} planına geçer."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "Hesap değiştiriliyor ve görev sürdürülüyor…"
 
 msgid "Symbol, light"
 msgstr "Sembol, açık"

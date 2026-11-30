@@ -399,10 +399,10 @@ msgstr "{0, plural, one {Observando # página para comentarios} other {Observand
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · estimación a tarifa de API a partir de los logs de sesión locales"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · {1} usado"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · {1} restante"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "Automatizar tareas"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automatiza la preparación de espacios de trabajo para {projectName}"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "El cambio automático falló. Elige una cuenta manualmente para continuar."
 
 msgid "Automation"
 msgstr "Automatización"
@@ -13106,6 +13109,9 @@ msgstr "No hay comentarios de revisión abiertos."
 msgid "No organization selected"
 msgstr "Ninguna organización seleccionada"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "No hay otra cuenta con cuota disponible. Conecta otra cuenta o espera al restablecimiento."
+
 msgid "No other chats here"
 msgstr "No hay otros chats aquí"
 
@@ -19573,6 +19579,9 @@ msgstr "Cambiar de cuenta"
 msgid "Switch agents. Keep your workflow"
 msgstr "Cambia de agente. Conserva tu flujo de trabajo"
 
+msgid "Switch automatically at the usage limit"
+msgstr "Cambiar automáticamente al alcanzar el límite"
+
 msgid "Switch host"
 msgstr "Cambiar de host"
 
@@ -19673,6 +19682,9 @@ msgstr "Cambiar de espacio de trabajo"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "Cambia a {nextPlanName} el {0}."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "Cambiando de cuenta y reanudando esta tarea…"
 
 msgid "Symbol, light"
 msgstr "Símbolo, claro"

@@ -393,10 +393,10 @@ msgstr "{0, plural, one {Відстежує коментарі на # сторі
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · оцінка за тарифами API з локальних логів сеансів"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · використано {1}"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · залишилося {1}"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3428,6 +3428,9 @@ msgstr "Автоматизуйте завдання"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Автоматизуйте налаштування робочих просторів для {projectName}"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "Не вдалося автоматично перемкнути обліковий запис. Виберіть його вручну, щоб продовжити."
 
 msgid "Automation"
 msgstr "Автоматизація"
@@ -13100,6 +13103,9 @@ msgstr "Немає відкритих коментарів рев'ю."
 msgid "No organization selected"
 msgstr "Організацію не вибрано"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "Немає іншого облікового запису з доступною квотою. Підключіть інший або дочекайтеся скидання."
+
 msgid "No other chats here"
 msgstr "Тут немає інших чатів"
 
@@ -19567,6 +19573,9 @@ msgstr "Змінити обліковий запис"
 msgid "Switch agents. Keep your workflow"
 msgstr "Змінюйте агентів. Робочий процес залишається"
 
+msgid "Switch automatically at the usage limit"
+msgstr "Автоматично перемикати після досягнення ліміту"
+
 msgid "Switch host"
 msgstr "Змінити хост"
 
@@ -19667,6 +19676,9 @@ msgstr "Змінити робочий простір"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "Тариф зміниться на {nextPlanName} {0}."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "Перемикання облікового запису та відновлення завдання…"
 
 msgid "Symbol, light"
 msgstr "Символ, світлий"

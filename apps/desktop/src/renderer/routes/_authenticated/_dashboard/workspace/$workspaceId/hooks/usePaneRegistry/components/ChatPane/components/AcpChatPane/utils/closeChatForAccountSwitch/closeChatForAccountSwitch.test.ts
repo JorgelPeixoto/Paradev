@@ -90,6 +90,21 @@ test("an account switch preserves the full queue before disposing the old sessio
 	}
 });
 
+test("automatic rotation resumes the interrupted task before the full queued prompts", async () => {
+	const saved = await closeChatForAccountSwitch({
+		transport: {
+			respondToUsageLimit: async () => undefined,
+			getQueue: async () => ({ live: true, paused: true, prompts: prompts.map((content, i) => ({ itemId: `queued-${i}`, queuedAtMs: 1, content, fullContent: content })) }),
+			closeSession: async () => undefined,
+		},
+		sessionId: "limited",
+		setAccount: async () => undefined,
+		resume: true,
+	});
+	expect(saved.slice(1)).toEqual(prompts);
+	expect(saved[0]?.[0]).toMatchObject({ type: "text", text: expect.stringContaining("tarefa interrompida") });
+});
+
 test.each([
 	"queue",
 	"account",

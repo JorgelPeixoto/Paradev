@@ -399,10 +399,10 @@ msgstr "{0, plural, one {Следит за комментариями на # с�
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · оценка по тарифам API из локальных логов сессий"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · использовано {1}"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · осталось {1}"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "Автоматизируйте задачи"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Автоматизируйте настройку рабочих областей для {projectName}"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "Не удалось автоматически переключить аккаунт. Выберите аккаунт вручную, чтобы продолжить."
 
 msgid "Automation"
 msgstr "Автоматизация"
@@ -13106,6 +13109,9 @@ msgstr "Открытых комментариев ревью нет."
 msgid "No organization selected"
 msgstr "Организация не выбрана"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "Нет другого аккаунта с доступной квотой. Подключите другой аккаунт или дождитесь сброса."
+
 msgid "No other chats here"
 msgstr "Других чатов здесь нет"
 
@@ -19573,6 +19579,9 @@ msgstr "Сменить аккаунт"
 msgid "Switch agents. Keep your workflow"
 msgstr "Меняйте агентов. Процесс остаётся"
 
+msgid "Switch automatically at the usage limit"
+msgstr "Автоматически переключаться при достижении лимита"
+
 msgid "Switch host"
 msgstr "Сменить хост"
 
@@ -19673,6 +19682,9 @@ msgstr "Сменить рабочую область"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "Переход на {nextPlanName} {0}."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "Переключение аккаунта и возобновление задачи…"
 
 msgid "Symbol, light"
 msgstr "Символ, светлый"

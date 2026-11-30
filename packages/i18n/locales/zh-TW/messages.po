@@ -399,10 +399,10 @@ msgstr "{0, plural, one {正在關注#個頁面的評論} other {正在關注#�
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · 根據本地會話日誌按API價格估算"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · 已用 {1}"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · 剩餘 {1}"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "自動化任務"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "為{projectName}自動化工作區初始化"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "自動切換失敗。請手動選擇帳號以繼續。"
 
 msgid "Automation"
 msgstr "自動化"
@@ -13106,6 +13109,9 @@ msgstr "沒有未解決的審查評論。"
 msgid "No organization selected"
 msgstr "未選擇組織"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "沒有其他可用額度的帳號。請連接其他帳號或等待重設。"
+
 msgid "No other chats here"
 msgstr "這裡沒有其他聊天"
 
@@ -19573,6 +19579,9 @@ msgstr "切換帳號"
 msgid "Switch agents. Keep your workflow"
 msgstr "換代理程式，不換工作流"
 
+msgid "Switch automatically at the usage limit"
+msgstr "達到使用上限時自動切換"
+
 msgid "Switch host"
 msgstr "切換主機"
 
@@ -19673,6 +19682,9 @@ msgstr "切換工作區"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "將於 {0} 切換至 {nextPlanName}。"
+
+msgid "Switching accounts and resuming this task…"
+msgstr "正在切換帳號並繼續此任務…"
 
 msgid "Symbol, light"
 msgstr "圖形標誌，淺色"

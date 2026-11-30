@@ -399,10 +399,10 @@ msgstr "{0, plural, one {Osservando # pagina per i commenti} other {Osservando #
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · stima alla tariffa API dai log locali delle sessioni"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · {1} usato"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · {1} rimanente"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "Automatizza i task"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automatizza la configurazione dei workspace per {projectName}"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "Cambio automatico non riuscito. Scegli un account manualmente per continuare."
 
 msgid "Automation"
 msgstr "Automazione"
@@ -13106,6 +13109,9 @@ msgstr "Nessun commento di revisione aperto."
 msgid "No organization selected"
 msgstr "Nessuna organizzazione selezionata"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "Nessun altro account con quota disponibile. Collega un altro account o attendi il ripristino."
+
 msgid "No other chats here"
 msgstr "Nessun'altra chat qui"
 
@@ -19573,6 +19579,9 @@ msgstr "Cambia account"
 msgid "Switch agents. Keep your workflow"
 msgstr "Cambia agente. Mantieni il tuo flusso di lavoro"
 
+msgid "Switch automatically at the usage limit"
+msgstr "Cambia automaticamente al raggiungimento del limite"
+
 msgid "Switch host"
 msgstr "Cambia host"
 
@@ -19673,6 +19682,9 @@ msgstr "Cambia workspace"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "Passa a {nextPlanName} il {0}."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "Cambio di account e ripresa di questa attività…"
 
 msgid "Symbol, light"
 msgstr "Simbolo, chiaro"

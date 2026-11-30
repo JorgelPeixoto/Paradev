@@ -399,10 +399,10 @@ msgstr "{0, plural, one {#개 페이지의 댓글을 감시 중} other {#개 페
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · 로컬 세션 로그 기반 API 요금 추정치"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · {1} 사용됨"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · {1} 남음"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "작업 자동화"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "{projectName}의 워크스페이스 설정 자동화"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "자동 전환에 실패했습니다. 계속하려면 계정을 직접 선택하세요."
 
 msgid "Automation"
 msgstr "자동화"
@@ -13106,6 +13109,9 @@ msgstr "열린 리뷰 코멘트가 없습니다."
 msgid "No organization selected"
 msgstr "선택된 조직이 없습니다"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "사용 가능한 할당량이 있는 다른 계정이 없습니다. 다른 계정을 연결하거나 초기화를 기다리세요."
+
 msgid "No other chats here"
 msgstr "다른 채팅이 없습니다"
 
@@ -19573,6 +19579,9 @@ msgstr "계정 전환"
 msgid "Switch agents. Keep your workflow"
 msgstr "에이전트는 바꾸고, 워크플로는 그대로"
 
+msgid "Switch automatically at the usage limit"
+msgstr "사용 한도에 도달하면 자동 전환"
+
 msgid "Switch host"
 msgstr "호스트 전환"
 
@@ -19673,6 +19682,9 @@ msgstr "워크스페이스 전환"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "{0}에 {nextPlanName}(으)로 전환됩니다."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "계정을 전환하고 작업을 재개하는 중…"
 
 msgid "Symbol, light"
 msgstr "심볼, 밝은 색"

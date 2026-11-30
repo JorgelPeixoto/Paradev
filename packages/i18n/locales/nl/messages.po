@@ -399,10 +399,10 @@ msgstr "{0, plural, one {Volgt # pagina voor reacties} other {Volgt # pagina's v
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · schatting op API-tarief uit lokale sessielogs"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · {1} gebruikt"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · {1} resterend"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "Taken automatiseren"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automatiseer het instellen van werkruimtes voor {projectName}"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "Automatisch wisselen is mislukt. Kies handmatig een account om door te gaan."
 
 msgid "Automation"
 msgstr "Automatisering"
@@ -13106,6 +13109,9 @@ msgstr "Geen open reviewopmerkingen."
 msgid "No organization selected"
 msgstr "Geen organisatie geselecteerd"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "Geen ander account met beschikbaar quotum. Koppel een ander account of wacht op de reset."
+
 msgid "No other chats here"
 msgstr "Geen andere chats hier"
 
@@ -19573,6 +19579,9 @@ msgstr "Van account wisselen"
 msgid "Switch agents. Keep your workflow"
 msgstr "Wissel van agent. Houd je workflow"
 
+msgid "Switch automatically at the usage limit"
+msgstr "Automatisch wisselen bij de gebruikslimiet"
+
 msgid "Switch host"
 msgstr "Van host wisselen"
 
@@ -19673,6 +19682,9 @@ msgstr "Van werkruimte wisselen"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "Gaat op {0} over naar {nextPlanName}."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "Account wisselen en deze taak hervatten…"
 
 msgid "Symbol, light"
 msgstr "Symbool, licht"

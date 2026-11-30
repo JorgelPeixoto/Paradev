@@ -14,10 +14,12 @@ export async function closeChatForAccountSwitch({
 	transport,
 	sessionId,
 	setAccount,
+	resume = false,
 }: {
 	transport: Transport;
 	sessionId: string;
 	setAccount: () => Promise<unknown>;
+	resume?: boolean;
 }): Promise<UserContent[][]> {
 	await transport.respondToUsageLimit({
 		sessionId,
@@ -28,5 +30,6 @@ export async function closeChatForAccountSwitch({
 	await setAccount();
 	await transport.closeSession({ sessionId });
 	// Older hosts send no fullContent, only the visible parts.
-	return prompts.map((prompt) => prompt.fullContent ?? prompt.content);
+	const queued = prompts.map((prompt) => prompt.fullContent ?? prompt.content);
+	return resume ? [[{ type: "text", text: "Continue a tarefa interrompida pelo limite da conta, a partir do estado atual. Confira os resultados já obtidos antes de repetir qualquer operação." }], ...queued] : queued;
 }

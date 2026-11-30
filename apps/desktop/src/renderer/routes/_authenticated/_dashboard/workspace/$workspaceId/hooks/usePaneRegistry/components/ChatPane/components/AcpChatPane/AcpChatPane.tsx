@@ -248,7 +248,9 @@ export function AcpChatPane({
 										workspaceId,
 										harness: resumeHarness,
 										terminalId,
-										...(!resume && continuation ? { continuation } : {}),
+										...(!resume && replacing && sessionId
+											? { continuation: { sessionId } }
+											: !resume && continuation ? { continuation } : {}),
 										...(modelId ? { modelId } : {}),
 										...(effortId ? { effortId } : {}),
 										...(startModeId ? { modeId: startModeId } : {}),
@@ -527,8 +529,8 @@ export function AcpChatPane({
 			.then(() => start(harness, agentSessionId, true));
 	}, [harness, agentSessionId, sessionId, start, wiring.transport]);
 	const switchAccount = useCallback(
-		async (setAccount: () => Promise<unknown>) => {
-			if (!harness || !sessionId || recoveryInFlight.current) return;
+		async (setAccount: () => Promise<unknown>, options?: { resume?: boolean }) => {
+			if (!harness || !sessionId || recoveryInFlight.current) return false;
 			recoveryInFlight.current = true;
 			setSwitchingAccount(true);
 			try {
@@ -536,16 +538,19 @@ export function AcpChatPane({
 					transport: wiring.transport,
 					sessionId,
 					setAccount,
+					resume: options?.resume,
 				});
-				if (!mounted.current) return;
+				if (!mounted.current) return false;
 				setTransferredFrom(sessionId);
 				onRestoreQueuedPrompts(queued);
 				const restarted = await start(harness, agentSessionId, true);
 				if (!restarted && mounted.current) setTransferredFrom(null);
+				return restarted;
 			} catch (error) {
 				recoveryInFlight.current = false;
 				console.error("[acp-chat] account switch failed", error);
 				toast.error(t({ message: "Couldn't stop the chat" }));
+				return false;
 			} finally {
 				if (mounted.current) setSwitchingAccount(false);
 			}
