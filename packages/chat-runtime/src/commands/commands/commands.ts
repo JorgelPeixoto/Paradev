@@ -299,7 +299,24 @@ export type ChatSessionListEntry = ChatSessionRow & {
 	terminalId: string | null;
 };
 
+export const syncHistorySchema = z.object({
+	commandId: z.uuid(),
+	sessionId: z.string().min(1),
+	scopeId: z.string().min(1),
+	messages: z
+		.array(
+			z.object({
+				id: z.string().startsWith("sync:"),
+				role: z.enum(["user", "assistant"]),
+				text: z.string(),
+				at: z.number(),
+			}),
+		)
+		.max(500),
+});
+
 export type ChatCommands = {
+	syncHistory(input: z.input<typeof syncHistorySchema>): { added: number };
 	createSession(input: CreateSessionCommandInput): CreateSessionResult;
 	resumeSession(input: ResumeSessionInput): CreateSessionResult;
 	continueSession(input: ContinueSessionInput): CreateSessionResult;
@@ -350,6 +367,7 @@ export type ItemBodiesResult =
 	| { ok: false; reset: ChatResetReason };
 
 export type CommandsOptions = {
+	publishHistory?: (sessionId: string, events: DurableEvent[]) => void;
 	historyDir?: string;
 	enableConversationMemory?: boolean;
 	journal: ChatJournal;
@@ -981,6 +999,134 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 				terminalId: input.terminalId,
 			});
 			return { sessionId: input.sessionId, epoch: opened.epoch };
+		},
+
+		syncHistory(input) {
+			const parsed = syncHistorySchema.parse(input);
+			return options.dedupe.run(`sync-history:${parsed.commandId}`, () => {
+				const row = options.sessions.get(parsed.sessionId);
+				if (!row || row.scopeId !== parsed.scopeId)
+					throw new Error("Conversation does not belong to this workspace");
+				const live = options.live.get(parsed.sessionId);
+				if (
+					live &&
+					live.state.status !== "idle" &&
+					live.state.status !== "dead"
+				)
+					throw new Error(
+						"Wait for the conversation to finish before syncing history",
+					);
+				if (live?.queueState.prompts.length)
+					throw new Error("Wait for queued prompts before syncing history");
+				const replay = replaySession(parsed.sessionId);
+				if (!replay.ok) throw new Error("Conversation history is unavailable");
+				const batch = new Map<string, (typeof parsed.messages)[number]>();
+				for (const message of parsed.messages) {
+					const seen = batch.get(message.id);
+					if (
+						seen &&
+						(seen.role !== message.role ||
+							seen.text !== message.text ||
+							seen.at !== message.at)
+					)
+						throw new Error(
+							"Imported message identity changed; original preserved",
+						);
+					batch.set(message.id, message);
+				}
+				const additions = [...batch.values()].filter((message) => {
+					const item = replay.snapshot.items.get(message.id)?.item;
+					if (!item) return true;
+					const text =
+						item.kind === "user_message"
+							? userMessageText(item as UserMessage)
+							: item.kind === "agent_message"
+								? displayText(replay.snapshot, item.id)
+								: null;
+					if (
+						text !== message.text ||
+						(item.kind === "user_message" ? "user" : "assistant") !==
+							message.role
+					)
+						throw new Error(
+							"Imported message identity changed; original preserved",
+						);
+					return false;
+				});
+				const events: DurableEvent[] = [];
+				for (const message of additions) {
+					const turnId = `sync-turn:${message.id}`;
+					events.push({
+						type: "turn",
+						turn: {
+							id: turnId,
+							status: "completed",
+							startedAtMs: message.at,
+							completedAtMs: message.at,
+						},
+					});
+					events.push({
+						type: "item",
+						turnId,
+						item:
+							message.role === "user"
+								? {
+										id: message.id,
+										kind: "user_message",
+										startedAtMs: message.at,
+										content: [{ type: "text", text: message.text }],
+									}
+								: {
+										id: message.id,
+										kind: "agent_message",
+										startedAtMs: message.at,
+										text: message.text,
+									},
+					});
+				}
+				if (!events.length) return { added: 0 };
+				const previous = [...replay.snapshot.items.values()].flatMap(
+					({ item }) => {
+						if (item.kind === "agent_message")
+							return [
+								{
+									role: "assistant",
+									text: displayText(replay.snapshot, item.id),
+								},
+							];
+						if (
+							item.kind === "user_message" &&
+							!item.id.startsWith("import-context-")
+						)
+							return [
+								{ role: "user", text: userMessageText(item as UserMessage) },
+							];
+						return [];
+					},
+				);
+				const context = conversationContext(
+					[...previous, ...additions.map(({ role, text }) => ({ role, text }))],
+					options.historyDir,
+					parsed.sessionId,
+				);
+				events.push({
+					type: "item",
+					turnId: `import-context-turn-${parsed.sessionId}`,
+					item: {
+						id: `import-context-${parsed.sessionId}`,
+						kind: "user_message",
+						startedAtMs: 0,
+						content: [{ type: "text", hidden: true, text: context }],
+					},
+				});
+				if (live && live.state.status !== "dead") live.seed(events);
+				else if (options.publishHistory)
+					options.publishHistory(parsed.sessionId, events);
+				else
+					for (const event of events)
+						options.journal.append(parsed.sessionId, event);
+				return { added: additions.length };
+			});
 		},
 
 		prompt(input) {

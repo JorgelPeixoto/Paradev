@@ -29,6 +29,7 @@ import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server";
 import { initTRPC, TRPCError } from "@trpc/server";
 import { z } from "zod";
 import type { TurnUndoResult } from "../../checkpoints";
+import { syncHistorySchema } from "../../commands/commands/commands";
 import type { ChatRuntime } from "../../index";
 
 const t = initTRPC.create();
@@ -98,6 +99,11 @@ export function createChatRouter(
 	}
 
 	return t.router({
+		syncHistory: t.procedure
+			.input(syncHistorySchema)
+			.mutation(({ input }) =>
+				guarded(() => runtime.commands.syncHistory(input)),
+			),
 		createSession: t.procedure
 			.input(createSessionInputSchema)
 			.mutation(async ({ input }) => {

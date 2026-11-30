@@ -76,7 +76,11 @@ if (checkOnly) {
 	if (
 		processes
 			.split("\n")
-			.some((line) => line.trim().startsWith(`${destination}/Contents/MacOS/`) && !line.includes("/dist/main/pty-daemon.js "))
+			.some(
+				(line) =>
+					line.trim().startsWith(`${destination}/Contents/MacOS/`) &&
+					!line.includes("/dist/main/pty-daemon.js "),
+			)
 	)
 		throw new Error(
 			"O Peixoto IA está aberto. Preserve os comandos em execução e encerre o aplicativo antes de instalar.",
@@ -105,6 +109,18 @@ if (checkOnly) {
 		join(state, "tools"),
 		{ recursive: true },
 	);
+	if (existsSync(join(state, "conversation-sync/ledger.json"))) {
+		execFileSync(
+			"/opt/homebrew/bin/python3",
+			[
+				join(
+					destination,
+					"Contents/Resources/conversation-sync/install_service.py",
+				),
+			],
+			{ stdio: "inherit" },
+		);
+	}
 	const bin = join(homedir(), ".local/bin");
 	mkdirSync(bin, { recursive: true });
 	const quote = (value) => `'${value.replaceAll("'", "'\\''")}'`;

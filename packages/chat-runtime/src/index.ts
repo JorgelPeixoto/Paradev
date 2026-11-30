@@ -91,6 +91,10 @@ export function createChatRuntime(options: ChatRuntimeOptions): ChatRuntime {
 		subagentItems,
 		selections: new SelectionMemory(db),
 		historyDir: join(options.dataDir, "conversation-history"),
+		publishHistory: (sessionId, events) => {
+			for (const event of events)
+				subscriptions.publish(journal.appendEnvelope(sessionId, event));
+		},
 		enableConversationMemory: options.enableConversationMemory,
 	});
 
