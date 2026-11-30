@@ -19,6 +19,7 @@ class Rpc:
                                         text=True, bufsize=1, env=env)
         self.counter = 0
         self.notifications = []
+        self.buffer = b''
         self.call('initialize', {'clientInfo': {'name': 'peixoto_sync_probe', 'version': '0.1'},
                                 'capabilities': {'experimentalApi': True}})
         self.send({'method': 'initialized'})
@@ -33,11 +34,13 @@ class Rpc:
         self.send({'id': identity, 'method': method, 'params': params})
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
-            if not select.select([self.process.stdout], [], [], max(0, deadline-time.monotonic()))[0]:
-                break
-            line = self.process.stdout.readline()
-            if not line:
-                break
+            while b'\n' not in self.buffer:
+                if not select.select([self.process.stdout], [], [], max(0, deadline-time.monotonic()))[0]:
+                    raise TimeoutError(method)
+                chunk=os.read(self.process.stdout.fileno(),65536)
+                if not chunk:raise EOFError(method)
+                self.buffer+=chunk
+            line,self.buffer=self.buffer.split(b'\n',1)
             value = json.loads(line)
             if value.get('id') == identity:
                 if 'error' in value:

@@ -123,7 +123,9 @@ def codex_pins(rpc,ledger):
     retired=original+[identity for g in ledger['groups'].values() for identity in g.get('previousCodexIds',[])]
     if ledger.get('codexPinsApplied')==current:return
     for identity in retired:
-        if identity not in current:rpc.call('thread/section/move',{'threadId':identity,'sectionId':None})
+        if identity not in current:
+            rpc.call('thread/section/move',{'threadId':identity,'sectionId':None})
+            rpc.call('thread/archive',{'threadId':identity})
     for identity in current:rpc.call('thread/section/move',{'threadId':identity,'sectionId':section})
     ledger['codexPinsApplied']=current
 
@@ -141,7 +143,7 @@ def once():
                 for source in group['sources']:
                     origin=source['origin']
                     if origin in native_closed and native_closed[origin]:
-                        path=Path(source['path'])
+                        path=(rollout(source['id']) or Path(source['path'])) if origin=='codex' else Path(source['path'])
                         if path.exists():incoming.extend((read_codex if origin=='codex' else read_claude)(path,source['id']))
                 if native_closed['claude']:incoming.extend(read_claude(group['canonicalPath'],group['canonicalClaudeId'],skip_imports=True))
                 if native_closed['codex']:
