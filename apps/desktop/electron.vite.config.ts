@@ -115,7 +115,7 @@ export default defineConfig({
 			),
 			"process.env.DESKTOP_DISPLAY_NAME": defineEnv(
 				process.env.DESKTOP_DISPLAY_NAME,
-				"",
+				"Peixoto IA",
 			),
 		},
 
@@ -234,7 +234,7 @@ export default defineConfig({
 			),
 			"process.env.DESKTOP_DISPLAY_NAME": defineEnv(
 				process.env.DESKTOP_DISPLAY_NAME,
-				"Superset",
+				"Peixoto IA",
 			),
 		},
 
