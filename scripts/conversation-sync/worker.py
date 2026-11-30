@@ -17,7 +17,9 @@ from publish import NAMESPACE, STATE, private_json
 
 
 def running(name):
-    return subprocess.run(['/usr/bin/pgrep','-x',name],stdout=subprocess.DEVNULL).returncode==0
+    processes=subprocess.check_output(['/bin/ps','-axo','comm='],text=True)
+    executables={Path(line.strip()).name for line in processes.splitlines() if line.strip()}
+    return name in executables
 
 
 def digest(messages):
@@ -125,7 +127,6 @@ def codex_pins(rpc,ledger):
     for identity in retired:
         if identity not in current:
             rpc.call('thread/section/move',{'threadId':identity,'sectionId':None})
-            rpc.call('thread/archive',{'threadId':identity})
     for identity in current:rpc.call('thread/section/move',{'threadId':identity,'sectionId':section})
     ledger['codexPinsApplied']=current
 
