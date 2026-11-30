@@ -2,11 +2,24 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock,patch
 from history import read_claude,read_codex,record
-from worker import append_claude,extend
+from worker import append_claude,extend,running,codex_pins
 
 class WorkerTests(unittest.TestCase):
+    def test_native_app_paths_detect_open_codex_without_matching_helpers(self):
+        processes='/Applications/ChatGPT.app/Contents/MacOS/ChatGPT\n/Applications/Claude.app/Contents/Helpers/chrome-native-host\n'
+        with patch('worker.subprocess.check_output',return_value=processes):
+            self.assertTrue(running('ChatGPT'))
+            self.assertFalse(running('Claude'))
+    def test_retired_pins_are_removed_without_archiving_originals(self):
+        rpc=Mock()
+        rpc.call.return_value={'data':[{'id':'pinned','name':'Pinned'}]}
+        ledger={'originalCodexPins':['old'],'groups':{'chat':{'codexThreadId':'current'}}}
+        codex_pins(rpc,ledger)
+        self.assertEqual(ledger['codexPinsApplied'],['current'])
+        self.assertNotIn('thread/archive',[c.args[0] for c in rpc.call.call_args_list])
+        rpc.call.assert_any_call('thread/section/move',{'threadId':'old','sectionId':None})
     def test_replay_is_idempotent_and_conflicts_preserve_old(self):
         m=record('claude','one','user','decisão',1,'a')
         self.assertEqual(extend([m],[m]),[m])
