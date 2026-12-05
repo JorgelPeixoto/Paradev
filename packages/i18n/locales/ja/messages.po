@@ -399,10 +399,10 @@ msgstr "{0, plural, one {#件のページのコメントを監視中} other {#�
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · ローカルセッションログからのAPI定価換算"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · {1} 使用済み"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · 残り{1}"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "タスクを自動化"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "{projectName}のワークスペースのセットアップを自動化"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "自動切り替えに失敗しました。続行するにはアカウントを手動で選択してください。"
 
 msgid "Automation"
 msgstr "オートメーション"
@@ -13106,6 +13109,9 @@ msgstr "未解決のレビューコメントはありません。"
 msgid "No organization selected"
 msgstr "組織が選択されていません"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "利用枠のある別のアカウントがありません。別のアカウントを接続するか、リセットをお待ちください。"
+
 msgid "No other chats here"
 msgstr "ほかのチャットはありません"
 
@@ -19573,6 +19579,9 @@ msgstr "アカウントを切り替え"
 msgid "Switch agents. Keep your workflow"
 msgstr "エージェントは替える。ワークフローはそのまま"
 
+msgid "Switch automatically at the usage limit"
+msgstr "利用上限に達したら自動で切り替える"
+
 msgid "Switch host"
 msgstr "ホストを切り替え"
 
@@ -19673,6 +19682,9 @@ msgstr "ワークスペースを切り替え"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "{0} に {nextPlanName} に切り替わります。"
+
+msgid "Switching accounts and resuming this task…"
+msgstr "アカウントを切り替えてタスクを再開しています…"
 
 msgid "Symbol, light"
 msgstr "シンボル（明色）"

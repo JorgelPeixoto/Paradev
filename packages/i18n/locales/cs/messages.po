@@ -399,10 +399,10 @@ msgstr "{0, plural, one {Sleduje # stránku kvůli komentářům} few {Sleduje #
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · odhad v sazbách API z lokálních logů relací"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · využito {1}"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · zbývá {1}"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "Automatizujte úkoly"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Zautomatizujte nastavení pracovního prostoru pro {projectName}"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "Automatické přepnutí se nezdařilo. Pokračujte ručním výběrem účtu."
 
 msgid "Automation"
 msgstr "Automatizace"
@@ -13106,6 +13109,9 @@ msgstr "Žádné otevřené komentáře z revize."
 msgid "No organization selected"
 msgstr "Není vybraná žádná organizace"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "Žádný další účet s dostupnou kvótou. Připojte jiný účet nebo počkejte na obnovení."
+
 msgid "No other chats here"
 msgstr "Žádné další chaty"
 
@@ -19573,6 +19579,9 @@ msgstr "Přepnout účet"
 msgid "Switch agents. Keep your workflow"
 msgstr "Vyměňte agenta. Workflow zůstane"
 
+msgid "Switch automatically at the usage limit"
+msgstr "Při dosažení limitu automaticky přepnout"
+
 msgid "Switch host"
 msgstr "Přepnout hosta"
 
@@ -19673,6 +19682,9 @@ msgstr "Přepnout pracovní prostor"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "Přejde na {nextPlanName} dne {0}."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "Přepínání účtu a obnovení úlohy…"
 
 msgid "Symbol, light"
 msgstr "Symbol, světlý"

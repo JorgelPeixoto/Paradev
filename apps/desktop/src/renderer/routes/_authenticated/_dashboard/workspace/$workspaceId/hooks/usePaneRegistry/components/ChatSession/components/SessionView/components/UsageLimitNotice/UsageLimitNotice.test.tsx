@@ -8,8 +8,12 @@ import {
 	type UsageAccount,
 } from "renderer/hooks/host-service/useHostUsageQuota";
 import { UsageLimitNotice } from "./UsageLimitNotice";
+import { useAccountRotationStore } from "renderer/stores/account-rotation";
 
-afterEach(cleanup);
+afterEach(() => {
+	cleanup();
+	useAccountRotationStore.setState({ enabled: { claude: true, codex: true } });
+});
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -174,4 +178,14 @@ test("an unknown session account is not inferred from the host default", () => {
 		[account("/profiles/next", true)],
 	);
 	expect(view.getByLabelText("Switch account").textContent).toBe("Account");
+});
+
+test("automatic switching can be disabled for Claude while Codex stays enabled and manual choices remain", async () => {
+	const view = renderNotice({ limit: { hitAtMs: 1 }, agent: "claude", hostUrl: null, onRespond: () => {}, onSwitchAccount: async () => {} }, [account(null, false), account("/next", true)]);
+	fireEvent.keyDown(view.getByLabelText("Switch account"), { key: "Enter" });
+	const toggle = await view.findByRole("menuitemcheckbox", { name: "Switch automatically at the usage limit" });
+	expect(toggle.getAttribute("aria-checked")).toBe("true");
+	fireEvent.click(toggle);
+	expect(useAccountRotationStore.getState().enabled).toEqual({ claude: false, codex: true });
+	expect(view.getByRole("menuitem", { name: "default@example.com" })).toBeTruthy();
 });

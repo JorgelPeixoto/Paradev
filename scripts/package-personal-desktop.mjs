@@ -20,7 +20,7 @@ const asar = require(
 		"node_modules/.bun/@electron+asar@3.4.1/node_modules/@electron/asar",
 	),
 );
-const version = "2.0.11-peixoto.13";
+const version = "2.0.11-peixoto.14";
 const commit = execFileSync("git", ["rev-parse", "HEAD"], {
 	cwd: root,
 	encoding: "utf8",
@@ -46,7 +46,7 @@ if (existsSync(installedPlist)) {
 		{ encoding: "utf8" },
 	).trim();
 	const revision = Number(installed.match(/-peixoto\.(\d+)$/)?.[1] ?? 0);
-	if (revision > 13)
+	if (revision > 14)
 		throw new Error(
 			`Installed release ${installed} is newer; build from the current branch.`,
 		);
@@ -64,7 +64,7 @@ rmSync(resolve(extracted, "dist"), { recursive: true, force: true });
 cpSync(dist, resolve(extracted, "dist"), { recursive: true });
 const pkg = resolve(extracted, "package.json");
 const metadata = JSON.parse(readFileSync(pkg, "utf8"));
-metadata.version = "2.0.11-peixoto.13";
+metadata.version = "2.0.11-peixoto.14";
 writeFileSync(pkg, JSON.stringify(metadata, null, 2));
 const mark = resolve(root, "apps/desktop/src/renderer/assets/peixoto-mark.png");
 for (const name of ["icon.png", "icon-dev.png", "icon-canary.png"])
@@ -119,7 +119,7 @@ const edit = (command) =>
 edit("Set :CFBundleDisplayName Peixoto IA");
 edit("Set :CFBundleIconFile peixoto.icns");
 edit("Set :CFBundleIdentifier com.peixoto.paradev.personal");
-edit("Set :CFBundleShortVersionString 2.0.11-peixoto.13");
+edit("Set :CFBundleShortVersionString 2.0.11-peixoto.14");
 edit(`Set :ElectronAsarIntegrity:Resources/app.asar:hash ${hash}`);
 edit("Set :LSEnvironment:DISABLE_UPDATE_CHECK 1");
 const resources = resolve(application, "Contents/Resources");

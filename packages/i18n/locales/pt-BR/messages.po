@@ -399,10 +399,10 @@ msgstr "{0, plural, one {Observando # página para comentários} other {Observan
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · estimativa a preço de API a partir dos logs locais de sessão"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · {1} usado"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · {1} restantes"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "Automatizar tarefas"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automatize a preparação das áreas de trabalho de {projectName}"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "A troca automática falhou. Escolha uma conta manualmente para continuar."
 
 msgid "Automation"
 msgstr "Automação"
@@ -13106,6 +13109,9 @@ msgstr "Nenhum comentário de revisão em aberto."
 msgid "No organization selected"
 msgstr "Nenhuma organização selecionada"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "Nenhuma outra conta com saldo disponível. Conecte outra conta ou aguarde a renovação."
+
 msgid "No other chats here"
 msgstr "Nenhum outro chat aqui"
 
@@ -19573,6 +19579,9 @@ msgstr "Trocar de conta"
 msgid "Switch agents. Keep your workflow"
 msgstr "Troque de agente. Mantenha seu fluxo"
 
+msgid "Switch automatically at the usage limit"
+msgstr "Trocar automaticamente ao atingir o limite"
+
 msgid "Switch host"
 msgstr "Trocar de host"
 
@@ -19673,6 +19682,9 @@ msgstr "Trocar de área de trabalho"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "Muda para {nextPlanName} em {0}."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "Trocando de conta e retomando esta tarefa…"
 
 msgid "Symbol, light"
 msgstr "Símbolo, claro"

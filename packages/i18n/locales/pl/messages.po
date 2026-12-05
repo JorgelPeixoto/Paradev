@@ -399,10 +399,10 @@ msgstr "{0, plural, one {Obserwuje # stronę pod kątem komentarzy} few {Obserwu
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · szacunek wg stawek API z lokalnych logów sesji"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · wykorzystano {1}"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · pozostało {1}"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "Automatyzuj zadania"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Zautomatyzuj konfigurację obszaru roboczego dla {projectName}"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "Automatyczna zmiana nie powiodła się. Wybierz konto ręcznie, aby kontynuować."
 
 msgid "Automation"
 msgstr "Automatyzacja"
@@ -13106,6 +13109,9 @@ msgstr "Brak otwartych komentarzy przeglądu."
 msgid "No organization selected"
 msgstr "Nie wybrano organizacji"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "Brak innego konta z dostępnym limitem. Połącz inne konto lub poczekaj na odnowienie."
+
 msgid "No other chats here"
 msgstr "Brak innych czatów"
 
@@ -19573,6 +19579,9 @@ msgstr "Zmień konto"
 msgid "Switch agents. Keep your workflow"
 msgstr "Zmieniaj agentów. Zachowaj swój workflow"
 
+msgid "Switch automatically at the usage limit"
+msgstr "Zmieniaj automatycznie po osiągnięciu limitu"
+
 msgid "Switch host"
 msgstr "Zmień host"
 
@@ -19673,6 +19682,9 @@ msgstr "Przełącz obszar roboczy"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "Zmiana na {nextPlanName} dnia {0}."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "Zmiana konta i wznawianie zadania…"
 
 msgid "Symbol, light"
 msgstr "Symbol, jasny"

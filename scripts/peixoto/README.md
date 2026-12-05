@@ -8,6 +8,10 @@ O rodapé mostra modelo e raciocínio reportados pelo agente, sem substituir os 
 
 `python validate-3d.py ARQUIVO.stl --peca-unica --previa previa.png` produz relatório e prévia com trimesh e matplotlib. Retorno 1 significa geometria reprovada; retorno 2 significa falha de análise. A validação não fatia, não imprime e não comprova resistência mecânica. As dimensões são interpretadas em milímetros e devem ser comparadas com o pedido.
 
+## Troca de contas
+
+O menu de contas mantém a seleção manual e habilita por padrão a troca automática, separadamente para Claude e Codex. Ao receber um limite de uso, a conversa aberta escolhe uma assinatura conectada do mesmo agente com cota recente conhecida e saldo disponível. A seleção preserva modelo, histórico e fila, acrescentando uma orientação de retomada antes das próximas mensagens. O app precisa estar aberto com a conversa montada; não é um serviço de rotação de terminais externos. O host mantém uma conta padrão por agente, portanto a troca também afeta os próximos lançamentos; processos já iniciados continuam com sua conta original. Contas API, cotas desconhecidas e logins expirados não entram automaticamente. Sem conta elegível, o aviso mantém a conversa pausada. A conta recusada fica bloqueada nesta janela até a renovação informada ou por 15 minutos quando ela é desconhecida; o registro é limitado e não persiste após fechar o app.
+
 ## Empacotamento e instalação
 
 1. Execute testes e verificação de tipos; confirme o código no Git.

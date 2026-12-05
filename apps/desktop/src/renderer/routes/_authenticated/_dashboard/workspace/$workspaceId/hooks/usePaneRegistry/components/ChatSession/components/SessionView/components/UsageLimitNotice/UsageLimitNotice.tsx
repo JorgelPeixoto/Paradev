@@ -4,6 +4,7 @@ import type { UsageLimit, UsageLimitAction } from "@superset/chat/protocol";
 import { formatPercent } from "@superset/i18n/format";
 import {
 	DropdownMenu,
+	DropdownMenuCheckboxItem,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuLabel,
@@ -36,6 +37,10 @@ import {
 } from "renderer/routes/_authenticated/components/AgentComposer/constants";
 import { useSetDefaultUsageAccount } from "renderer/routes/_authenticated/settings/usage/hooks/useSetDefaultUsageAccount";
 import { formatResetLabel } from "renderer/utils/usage/formatResetIn";
+import { quotaRemaining } from "renderer/utils/usage/quotaRemaining";
+import { formatQuotaLabel } from "renderer/utils/usage/formatQuotaLabel";
+import { useAccountRotationStore } from "renderer/stores/account-rotation";
+import { useAutomaticAccountSwitch } from "./useAutomaticAccountSwitch";
 
 const TICK_MS = 30_000;
 const CLOSE_TICK_MS = 5_000;
@@ -57,7 +62,8 @@ const TITLES: Record<string, ReturnType<typeof msg>> = {
 export type SwitchableAgent = "claude" | "codex";
 export type SwitchAccount = (
 	setAccount: () => Promise<unknown>,
-) => Promise<void>;
+	options?: { resume?: boolean },
+) => Promise<void | boolean>;
 
 /**
  * The provider refused the last turn for the account's usage. One line says
@@ -115,6 +121,7 @@ export function UsageLimitNotice({
 			account.selection === sessionAccount.selection &&
 			account.credentialKind === sessionAccount.credentialKind,
 	);
+	const rotation = useAutomaticAccountSwitch({ agent, hostUrl, current, accounts, limit, onSwitch: onSwitchAccount });
 	const title = limit.window ? TITLES[limit.window] : undefined;
 	const detail = [
 		modelLabel,
@@ -145,6 +152,11 @@ export function UsageLimitNotice({
 						{detail}
 					</div>
 				)}
+				{rotation !== "idle" && (
+					<div className="text-[12px] text-muted-foreground" role="status">
+						{rotation === "switching" ? <Trans>Switching accounts and resuming this task…</Trans> : rotation === "unavailable" ? <Trans>No other account with available quota. Connect another account or wait for the reset.</Trans> : <Trans>Automatic switch failed. Choose an account manually to continue.</Trans>}
+					</div>
+				)}
 			</div>
 			<div className="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-0.5">
 				{agent && (
@@ -154,7 +166,7 @@ export function UsageLimitNotice({
 						current={current}
 						email={sessionAccount?.email}
 						hostUrl={hostUrl ?? null}
-						onSwitch={onSwitchAccount}
+						onSwitch={onSwitchAccount ? (setAccount) => onSwitchAccount(setAccount, { resume: true }) : undefined}
 					/>
 				)}
 				{resuming ? (
@@ -239,6 +251,8 @@ export function AccountMenu({
 	const { t } = useLingui();
 	const router = useRouter({ warn: false });
 	const setDefault = useSetDefaultUsageAccount(hostUrl);
+	const automatic = useAccountRotationStore((state) => state.enabled[agent]);
+	const setAutomatic = useAccountRotationStore((state) => state.setEnabled);
 	const openUsage = () => void router?.navigate({ to: "/settings/usage" });
 	return (
 		<DropdownMenu>
@@ -263,6 +277,14 @@ export function AccountMenu({
 				className={cn(MENU_PANEL_CLASS, "w-[280px] p-1")}
 				side="top"
 			>
+				<DropdownMenuCheckboxItem
+					checked={automatic}
+					onCheckedChange={(enabled) => setAutomatic(agent, enabled)}
+					onSelect={(event) => event.preventDefault()}
+				>
+					<Trans>Switch automatically at the usage limit</Trans>
+				</DropdownMenuCheckboxItem>
+				<DropdownMenuSeparator />
 				{accounts.length > 1 && (
 					<DropdownMenuLabel className="px-2 py-1.5 font-normal text-[11px] text-muted-foreground">
 						<Trans>Continue this chat on another login</Trans>
@@ -297,7 +319,7 @@ export function AccountMenu({
 										account.plan,
 										window
 											? t({
-													message: `${window.label} · ${formatPercent(window.usedPercent / 100)} used`,
+													message: `${formatQuotaLabel(window.label)} · ${formatPercent(quotaRemaining(window.usedPercent) / 100)} remaining`,
 												})
 											: undefined,
 									]

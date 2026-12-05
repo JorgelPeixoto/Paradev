@@ -399,10 +399,10 @@ msgstr "{0, plural, one {Watching # page for comments} other {Watching # pages f
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · API-rate estimate from local session logs"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · {1} used"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · {1} remaining"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "Automate Tasks"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automate workspace setup for {projectName}"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "Automatic switch failed. Choose an account manually to continue."
 
 msgid "Automation"
 msgstr "Automation"
@@ -13106,6 +13109,9 @@ msgstr "No open review comments."
 msgid "No organization selected"
 msgstr "No organization selected"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "No other account with available quota. Connect another account or wait for the reset."
+
 msgid "No other chats here"
 msgstr "No other chats here"
 
@@ -19573,6 +19579,9 @@ msgstr "Switch account"
 msgid "Switch agents. Keep your workflow"
 msgstr "Switch agents. Keep your workflow"
 
+msgid "Switch automatically at the usage limit"
+msgstr "Switch automatically at the usage limit"
+
 msgid "Switch host"
 msgstr "Switch host"
 
@@ -19673,6 +19682,9 @@ msgstr "Switch Workspace"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "Switches to {nextPlanName} on {0}."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "Switching accounts and resuming this task…"
 
 msgid "Symbol, light"
 msgstr "Symbol, light"

@@ -399,10 +399,10 @@ msgstr "{0, plural, one {Beobachtet # Seite auf Kommentare} other {Beobachtet # 
 msgid "{0} – {1} · API-rate estimate from local session logs"
 msgstr "{0} – {1} · Schätzung zum API-Preis aus lokalen Sitzungs-Logs"
 
-#. placeholder {0}: window.label
-#. placeholder {1}: formatPercent(window.usedPercent / 100)
-msgid "{0} · {1} used"
-msgstr "{0} · {1} genutzt"
+#. placeholder {0}: formatQuotaLabel(window.label)
+#. placeholder {1}: formatPercent(quotaRemaining(window.usedPercent) / 100)
+msgid "{0} · {1} remaining"
+msgstr "{0} · {1} verbleibend"
 
 #. placeholder {0}: host.version
 msgid "{0} · behind"
@@ -3434,6 +3434,9 @@ msgstr "Aufgaben automatisieren"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Arbeitsbereich-Setup für {projectName} automatisieren"
+
+msgid "Automatic switch failed. Choose an account manually to continue."
+msgstr "Automatischer Wechsel fehlgeschlagen. Wählen Sie ein Konto manuell, um fortzufahren."
 
 msgid "Automation"
 msgstr "Automatisierung"
@@ -13106,6 +13109,9 @@ msgstr "Keine offenen Review-Kommentare."
 msgid "No organization selected"
 msgstr "Keine Organisation ausgewählt"
 
+msgid "No other account with available quota. Connect another account or wait for the reset."
+msgstr "Kein anderes Konto mit verfügbarem Kontingent. Verbinden Sie ein anderes Konto oder warten Sie auf die Zurücksetzung."
+
 msgid "No other chats here"
 msgstr "Keine weiteren Chats hier"
 
@@ -19573,6 +19579,9 @@ msgstr "Konto wechseln"
 msgid "Switch agents. Keep your workflow"
 msgstr "Agenten wechseln. Workflow behalten"
 
+msgid "Switch automatically at the usage limit"
+msgstr "Beim Erreichen des Nutzungslimits automatisch wechseln"
+
 msgid "Switch host"
 msgstr "Host wechseln"
 
@@ -19673,6 +19682,9 @@ msgstr "Arbeitsbereich wechseln"
 #. placeholder {0}: formatDate(scheduledAt)
 msgid "Switches to {nextPlanName} on {0}."
 msgstr "Wechselt am {0} zu {nextPlanName}."
+
+msgid "Switching accounts and resuming this task…"
+msgstr "Konto wird gewechselt und Aufgabe fortgesetzt…"
 
 msgid "Symbol, light"
 msgstr "Symbol, hell"

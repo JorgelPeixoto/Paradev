@@ -17,7 +17,7 @@ const commit = execFileSync("git", ["rev-parse", "HEAD"], {
 writeFileSync(
 	resolve(root, "apps/desktop/dist/peixoto-build.json"),
 	JSON.stringify(
-		{ version: "2.0.11-peixoto.13", commit, builtAt: new Date().toISOString() },
+		{ version: "2.0.11-peixoto.14", commit, builtAt: new Date().toISOString() },
 		null,
 		2,
 	),
